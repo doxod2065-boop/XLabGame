@@ -6,13 +6,10 @@ using UnityEngine.AI;
 
 public class PlayerMovement : MonoBehaviour
 {
-    // Событие остановки игрока.
     public event Action Stopped;
-    // Событие об изменение точки достижения.
     public event Action<Vector3> DestinationChanged;
 
     [SerializeField] private NavMeshAgent m_agent;
-    [SerializeField] private TargetMarker m_targetMarker;
 
     private float m_speed;
     private bool m_hasDestination;
@@ -39,10 +36,7 @@ public class PlayerMovement : MonoBehaviour
         {
             if (!m_agent.hasPath || m_agent.velocity.sqrMagnitude <= 0.001f)
             {
-                // Оставнавливаем агента.
                 m_agent.isStopped = false;
-
-                // Вызываем событие об остановки.
                 Stopped?.Invoke();
             }
         }
@@ -56,11 +50,8 @@ public class PlayerMovement : MonoBehaviour
 
     public void SetDestination(Vector3 navMeshPoint)
     {
-        m_targetMarker.Show(navMeshPoint);
         m_agent.SetDestination(navMeshPoint);
         m_hasDestination = true;
-
-        // Вызываем событие о том, что точка доститжения изменилась.
         DestinationChanged?.Invoke(navMeshPoint);
     }
 }
